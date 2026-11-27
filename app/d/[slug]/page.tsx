@@ -40,10 +40,9 @@ export default async function EventPage({ params, searchParams }: { params: Prom
         <div className="event">
           <aside>
             <div className="event-cover">
-              <div className="bubbles" aria-hidden>
-                <i style={{ width: 180, height: 180, right: -40, top: -50 }} />
-                <i style={{ width: 90, height: 90, right: 90, top: 70, background: "#c8f169", opacity: .9 }} />
-                <i style={{ width: 46, height: 46, right: 40, top: 150, background: "#f2d36b" }} />
+              <div className="cover-date" aria-hidden>
+                <span className="num">{new Date(d.starts_at).toLocaleDateString("en-IN", { day: "numeric", timeZone: "Asia/Kolkata" })}</span>
+                <span className="mon">{new Date(d.starts_at).toLocaleDateString("en-IN", { month: "long", timeZone: "Asia/Kolkata" })}</span>
               </div>
               <span className="org">{d.org_name}</span>
               <h2>{d.title}</h2>

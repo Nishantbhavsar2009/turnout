@@ -6,7 +6,8 @@ export interface SquadReadiness { state: ReadinessState; reasons: string[]; acti
 /** The rules, written out so the dashboard can show them under "Why?". */
 export const READINESS_RULES = [
   "Ready: at least 3 confirmed (or everyone, in smaller squads), a coordinator who accepted and confirmed, and no open help requests.",
-  "Needs attention: an open help request, no confirmed coordinator yet, or a squad role nobody has accepted.",
+  "Needs attention: an open help request, no coordinator who has accepted and confirmed, or fewer than 3 confirmed.",
+  "Open roles (supplies, first aid, photos) are shown as a note. They don't block a squad from being ready.",
   "At risk: fewer than 3 people still coming, or under half confirmed within 24 hours of the start.",
 ];
 
@@ -43,11 +44,12 @@ export function squadReadiness(s: AdminState, squadId: string, now: Date): Squad
   const help = s.help.filter((h) => h.status === "open" && ids.has(h.volunteer_id));
   if (help.length) { attention = true; reasons.push(`${help.length} open help request${help.length > 1 ? "s" : ""}`); }
   const unfilled = roles.filter((r) => r.role_key !== "coordinator" && r.state !== "accepted");
-  if (unfilled.length) { attention = true; reasons.push(`${unfilled.length} role${unfilled.length > 1 ? "s" : ""} not accepted yet`); }
+  const notes: string[] = [];
+  if (unfilled.length) notes.push(`${unfilled.length} optional role${unfilled.length > 1 ? "s" : ""} still open`);
   const needConfirmed = Math.min(3, active.length);
   if (confirmed.length < needConfirmed) { attention = true; reasons.push(`${confirmed.length}/${active.length} confirmed`); }
 
-  return { state: risk ? "risk" : attention ? "attention" : "ready", reasons, active: active.length, confirmed: confirmed.length };
+  return { state: risk ? "risk" : attention ? "attention" : "ready", reasons: [...reasons, ...notes], active: active.length, confirmed: confirmed.length };
 }
 
 export interface Overview {
@@ -69,6 +71,6 @@ export function overview(s: AdminState, now: Date): Overview {
     checkedIn: s.checkins.length,
     walkins: s.volunteers.filter((v) => v.is_walkin).length,
     squads,
-    unfilledRoles: s.roles.filter((r) => r.state !== "accepted").length,
+    unfilledRoles: s.roles.filter((r) => r.role_key !== "coordinator" && r.state !== "accepted").length,
   };
 }

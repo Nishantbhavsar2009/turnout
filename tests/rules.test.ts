@@ -110,3 +110,11 @@ test("recovery: unassigned newcomers produce a place suggestion", () => {
   const sug = recoverySuggestions(state({ squads: [squad("s1")], volunteers: ms, roles: roles("s1", ms[0].id) }));
   assert.ok(sug.some((x) => x.kind === "place"));
 });
+
+test("open optional roles are a note, not a blocker", () => {
+  const ms = [vol({ squad_id: "s1", experience: "been_before" }), vol({ squad_id: "s1" }), vol({ squad_id: "s1" })];
+  const rs = roles("s1", ms[0].id).map((r) => (r.role_key === "coordinator" ? r : { ...r, volunteer_id: null, state: "open" as const }));
+  const r = squadReadiness(state({ squads: [squad("s1")], volunteers: ms, roles: rs }), "s1", FAR);
+  assert.equal(r.state, "ready");
+  assert.ok(r.reasons.some((x) => x.includes("optional")));
+});
