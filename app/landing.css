@@ -1,0 +1,6 @@
+/* landing refinements */
+.hero h1 .nb { white-space: nowrap; }
+.clip .tally { position: absolute; top: 4px; right: 18px; margin: 0; font-size: 1.55rem; transform: rotate(-4deg); }
+.clip h4 { padding-right: 150px; }
+.squadslip .avatar[data-ok="1"]::after { display: none; }
+@media (max-width: 520px) { .clip h4 { padding-right: 0; } .clip .tally { position: static; margin-top: 6px; } }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Brand, Avatar } from "@/components/ui";
+import "./landing.css";
 
 const SHEET = [
   ["Riya Kapoor", false], ["Dev Amin", true], ["Meera Pandya", false], ["Arjun Nair", true], ["Kabir Desai", false],
@@ -22,7 +23,7 @@ export default function Home() {
 
         <section className="hero">
           <div>
-            <h1>Turn sign-ups into show-ups.</h1>
+            <h1>Turn <span className="nb">sign-ups</span> into <span className="nb">show-ups.</span></h1>
             <p className="lede">
               Half the people who signed up for our lake clean-up didn&rsquo;t come. Turnout puts each volunteer in a squad of
               about five from their part of town, with a job they picked and someone who has done it before. People come for each other.
@@ -51,7 +52,7 @@ export default function Home() {
                 ["Riya Kapoor", "Gotri", "first drive"],
                 ["Ishita Rao", "Alkapuri", "photos"],
               ].map(([n, a, r]) => (
-                <div className="line" key={n}><Avatar name={n} area={a} areas={AREAS} ok />{n.split(" ")[0]}<em>{r}</em></div>
+                <div className="line" key={n}><Avatar name={n} area={a} areas={AREAS} />{n.split(" ")[0]}<em>{r}</em></div>
               ))}
               <div className="meet">Meet at Gotri circle. Meera is giving Riya a ride.</div>
             </div>
