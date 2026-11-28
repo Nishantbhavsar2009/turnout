@@ -345,7 +345,9 @@ body:has(.demobar) .toast { bottom: auto; top: 16px; animation-name: fadein; }
 .compare .bar i { background: var(--lime); }
 .compare .bar.base i { background: #7f978a; }
 
-.cal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-2); }
+.cal-row { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-2); }
+.cal-label { display: inline-flex; align-items: center; gap: 6px; }
+.cal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: .9rem; font-weight: 600; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .link-btn:hover { color: var(--night); }
 .link-btn:focus-visible { outline: 3px solid var(--lime-deep); outline-offset: 2px; border-radius: 2px; }

@@ -103,10 +103,11 @@ export default function VolunteerView({ token, s, qr, base, joined }: { token: s
         )}
         {showCal && (
           <div className="cal-row">
-            <CalendarPlus size={16} aria-hidden />
-            <span className="small">Get a reminder the day before:</span>
-            <button type="button" className="link-btn" onClick={downloadIcs}>Add to calendar</button>
-            <a className="link-btn" href={googleCalendarUrl({ ...calEvent, description: `Squad page: ${base}/d/${drive.slug}` })} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            <span className="small cal-label"><CalendarPlus size={16} aria-hidden /> Put it in your calendar so you get a reminder</span>
+            <div className="cal-actions">
+              <a className="btn btn-ghost btn-sm" href={googleCalendarUrl({ ...calEvent, description: `Drive page: ${base}/d/${drive.slug}` })} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={downloadIcs}>Apple or other calendar</button>
+            </div>
           </div>
         )}
       </section>
@@ -161,7 +162,9 @@ export default function VolunteerView({ token, s, qr, base, joined }: { token: s
       ) : (
         <section className="panel stack">
           <h3>Your squad is on its way</h3>
-          <p className="muted small">The organizer forms squads closer to the day. Come back to this page to see who you&rsquo;re with and where to meet.</p>
+          <p className="muted small">{drive.squads_formed
+            ? "Squads are already set, so the organizer will add you to one that fits. Check back here to see who you're with and where to meet."
+            : "The organizer forms squads closer to the day. Come back to this page to see who you're with and where to meet."}</p>
         </section>
       )}
 
