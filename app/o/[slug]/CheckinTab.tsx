@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ScanLine } from "lucide-react";
 import { addWalkin, checkinManual, undoCheckin } from "@/app/actions";
 import type { AdminState } from "@/lib/types";
 import { useAct } from "@/components/useAct";
@@ -26,10 +25,7 @@ export default function CheckinTab({ slug, s }: { slug: string; s: AdminState })
         <div className="stat"><b>{expected.filter((v) => !at.has(v.id)).length}</b><span>Still expected</span></div>
         <div className="stat"><b>{s.volunteers.filter((v) => v.is_walkin).length}</b><span>Walk-ins</span></div>
       </div>
-      <section className="tour stack" style={{ ["--gap" as string]: "6px" }}>
-        <h3><ScanLine size={18} /> Scanning passes</h3>
-        <p className="small">Each volunteer has a personal QR on their page. Point your phone&rsquo;s camera at it and open the link. It checks them in if this phone has opened your admin link. Scanning the same pass twice shows &ldquo;already checked in&rdquo; and doesn&rsquo;t count twice.</p>
-      </section>
+      <p className="muted small">At the drive, scan each volunteer&rsquo;s QR pass with your phone camera (open your admin link on that phone first). Or tap Check in below. Nobody is counted twice.</p>
       <div className="cols">
         <section className="list">
           <div className="list-head"><span>Everyone</span><input className="input" style={{ maxWidth: 220, minHeight: 34 }} placeholder="Find by name" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find volunteer" /></div>
