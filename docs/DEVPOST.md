@@ -29,11 +29,12 @@ This isn't unusual. Across 1,070+ events, free events lose a median of about 28%
 ## What it does
 Turnout turns a list of names into small squads of about five people from the same part of town.
 
+- **Joining takes seconds.** A name, an area and one tap. Timing, skills, ride needs and contact details are optional and folded away. Shared links show a preview card with the date and title, so they look trustworthy in a WhatsApp group.
 - **Squads with reasons.** Every squad gets someone who has done a drive before and a meeting point near home. Friends who signed up together stay together. Each volunteer sees who they're with and why, in one plain sentence.
 - **Roles you can say no to.** Coordinator, supplies, first aid and photos are requests. Volunteers accept them on their own page.
-- **No-guilt replies.** Before the day, volunteers tap "I'm coming", "I need help" (a ride, supplies, a quieter task) or "I can't make it". Stepping out is one tap, with no public no-show list.
+- **No-guilt replies.** Before the day, volunteers tap "I'm coming", "I need help" (a ride, supplies, a quieter task) or "I can't make it". Stepping out is one tap, with no public no-show list. Volunteers can add the drive to their calendar with reminders, and on the day their QR pass moves to the top of the page.
 - **One honest dashboard.** The organizer sees "20 of 23 are coming" and which squads are Ready, Need a look or At risk. Every status comes from written rules, not predictions.
-- **Fixes, with approval.** When someone drops out, Turnout suggests a fix: ask an experienced member to coordinate, move a solo volunteer in from a bigger squad, or pair someone who needs a ride with a driver nearby. Nothing changes until the organizer taps "Do it".
+- **Fixes, with approval.** When someone drops out, Turnout suggests a fix: ask an experienced member to coordinate, move a solo volunteer in from a bigger squad, or pair someone who needs a ride with a driver nearby. Nothing changes until the organizer taps "Do it". To chase replies, the organizer sends one WhatsApp nudge to the whole group that names nobody.
 - **QR check-in.** Each volunteer has a personal QR pass. The organizer scans it with a phone camera, and a second scan is caught.
 - **Impact report.** Totals only, never names. Demo numbers are always labelled as made up.
 
@@ -44,7 +45,7 @@ Judges can try the whole flow at /demo: 23 fictional volunteers and a five-step 
 - **No accounts.** Organizers and volunteers get private links built from 32 random bytes. The database stores only their hashes.
 - **The website never holds a database master key.** Every read and write goes through a Postgres function that checks the caller's link first. The tables themselves are closed to everyone else.
 - **Squad formation is deterministic and explainable.** Experienced volunteers anchor the squads. Everyone else is placed by a cost function covering squad size, experience, neighbourhood, half-day availability, ride needs and skill mix. A local search then improves the result without ever splitting friend groups. The same input always gives the same squads, and every placement comes with a reason.
-- 24 unit tests cover squad formation, readiness and recovery.
+- 30 unit tests cover squad formation, readiness, recovery and the calendar file.
 - **₹0 to run.** Free tiers only, no AI APIs, and WhatsApp share links instead of paid SMS.
 
 ## Challenges we ran into

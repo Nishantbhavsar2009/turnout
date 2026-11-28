@@ -7,7 +7,7 @@ squad of about five from their part of town, with a coordinator who has done a d
 point and, if they need one, a ride. Organizers see which squads need attention before the day, fix problems with
 one-tap suggestions, scan people in at the site and share an honest impact report afterwards.
 
-Live: https://turnout-nishant-bhavsars-projects-d801cb7c.vercel.app · Demo: `/demo` (no account, 2 minutes)
+Live: https://turnout-taupe.vercel.app. Demo: https://turnout-taupe.vercel.app/demo (no account, 2 minutes).
 
 Built for the CSC Winter Sparkathon 2026 (theme: technology that brings people together or helps people support one another).
 
@@ -22,8 +22,8 @@ Across 1,070+ events, free events lose a median of ~28% of registrations and sma
 
 | For | What |
 |---|---|
-| Volunteers | Sign up from a link in under a minute (no account) · see their squad, why they're in it, the meeting point and who's coming · confirm, ask for help or step out with no guilt · accept a role if they want one · tick off what to bring · show a personal QR pass · give 3-tap feedback afterwards · invite a friend into the same squad |
-| Organizers | Create a drive and get a private admin link · preview squads with a reason for every placement, try another arrangement, then save · move people and suggest roles · readiness dashboard with written rules · answer help requests (with suggested replies such as a same-area ride) · approve recovery suggestions after dropouts · QR or manual check-in, walk-ins, duplicate-scan protection · custom impact measures, comparison with a previous drive, feedback, CSV export · publish a public report with totals only |
+| Volunteers | Sign up from a link with a name, an area and one tap (everything else is optional and folded away; no account) · add the drive to Google or any calendar with reminders · see their squad, why they're in it, the meeting point and who's coming · confirm, ask for help or step out with no guilt · accept a role if they want one · tick off what to bring · show a personal QR pass (it moves to the top of the page on the day) · give 3-tap feedback afterwards · invite a friend into the same squad |
+| Organizers | Create a drive and get a private admin link · preview squads with a reason for every placement, try another arrangement, then save · move people and suggest roles · readiness dashboard with written rules · answer help requests (with suggested replies such as a same-area ride) · approve recovery suggestions after dropouts · nudge people who haven't replied with one WhatsApp message that names nobody · QR or manual check-in, walk-ins, duplicate-scan protection · custom impact measures, comparison with a previous drive, feedback, CSV export · publish a public report with totals only · shared links show a preview card with the date and title |
 | Judges | `/demo` creates a private, expiring copy of a drive with 23 fictional volunteers and a step-by-step guide that simulates replies, a dropout, arrivals and feedback. Any volunteer's phone view can be opened from the guide. |
 
 ## How squads are formed
@@ -72,7 +72,7 @@ The same input and seed always give the same squads; "Try another arrangement" c
 ```bash
 npm install
 cp .env.example .env.local   # SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY
-npm test                      # 24 unit tests for squads, readiness and recovery
+npm test                      # 30 unit tests: squads, readiness, recovery, calendar
 npm run dev
 ```
 

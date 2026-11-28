@@ -351,3 +351,8 @@ body:has(.demobar) .toast { bottom: auto; top: 16px; animation-name: fadein; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: .9rem; font-weight: 600; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .link-btn:hover { color: var(--night); }
 .link-btn:focus-visible { outline: 3px solid var(--lime-deep); outline-offset: 2px; border-radius: 2px; }
+.demo-steps { list-style: none; counter-reset: step; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.demo-steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.demo-steps li::before { content: counter(step); grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 1.4rem; color: var(--forest); line-height: 1.1; }
+.demo-steps strong { font-size: .95rem; }
+.demo-steps span { color: var(--muted); font-size: .9rem; }
