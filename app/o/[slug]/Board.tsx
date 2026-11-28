@@ -19,10 +19,10 @@ export default function Board({ slug, s, ov, readiness, suggestions, rules, publ
   const helpIds = new Set(s.help.filter((h) => h.status === "open").map((h) => h.volunteer_id));
 
   const extra = [
+    ov.checkedIn ? `${ov.confirmed} said they were coming` : "",
     ov.waiting ? `${ov.waiting} ${ov.waiting === 1 ? "hasn't" : "haven't"} replied yet` : "",
     ov.openHelp ? `${ov.openHelp} asked for help` : "",
     ov.cancelled ? `${ov.cancelled} stepped out` : "",
-    ov.checkedIn ? `${ov.checkedIn} checked in` : "",
   ].filter(Boolean);
 
   return (
@@ -40,9 +40,11 @@ export default function Board({ slug, s, ov, readiness, suggestions, rules, publ
       )}
 
       <section className="headline">
-        <h1>{ov.registered === 0 ? "No one has signed up yet." : `${ov.confirmed} of ${ov.registered} are coming.`}</h1>
+        <h1>{ov.registered === 0 ? "No one has signed up yet."
+          : ov.checkedIn > 0 ? `${ov.checkedIn} ${ov.checkedIn === 1 ? "is" : "are"} here.`
+          : `${ov.confirmed} of ${ov.registered} are coming.`}</h1>
         {extra.length > 0 && <p>{extra.join(", ")}.</p>}
-        {s.squads.length > 0 && ov.waiting > 0 && new Date(s.drive.starts_at).getTime() > Date.now() && (
+        {s.squads.length > 0 && ov.waiting > 0 && ov.checkedIn === 0 && new Date(s.drive.starts_at).getTime() > Date.now() && (
           <p className="small">
             <a className="linkish" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(
               `Squads are ready for ${s.drive.title}. If you signed up, open ${publicUrl} on the phone you used and tap "I'm coming" or "Can't make it", so your squad knows. Thank you!`,

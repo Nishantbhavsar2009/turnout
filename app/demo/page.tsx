@@ -4,7 +4,7 @@ import StartDemo from "./StartDemo";
 export const metadata = { title: "Live demo" };
 
 const STEPS = [
-  { press: "Form squads", see: "23 people become five squads of about five. Open any “Why here” to read the reason for that placement." },
+  { press: "Form squads", see: "23 people become five squads of about five. “Move people or change roles” shows why each person was placed where they are." },
   { press: "Volunteers reply", see: "Most say yes and two ask for help. Squads turn Ready, or show the one thing still missing." },
   { press: "Someone drops out", see: "A coordinator and one other person step out. “To sort out” suggests a fix. Tap Do it to approve." },
   { press: "People arrive", see: "Check-ins come in as if passes were scanned." },
