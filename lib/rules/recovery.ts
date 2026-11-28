@@ -53,7 +53,9 @@ export function recoverySuggestions(s: AdminState): Suggestion[] {
       let done = false;
       for (const d of donors) {
         const cand = d.act.filter((m) => isSolo(m, d.act) && !holdsAccepted(m))
-          .sort((a, b) => Number(b.area === area) - Number(a.area === area) || RANK[b.experience] - RANK[a.experience] || a.name.localeCompare(b.name))[0];
+          .sort((a, b) => Number(b.area === area) - Number(a.area === area)
+            || Number(b.status === "confirmed") - Number(a.status === "confirmed")
+            || RANK[b.experience] - RANK[a.experience] || a.name.localeCompare(b.name))[0];
         if (cand) {
           out.push({
             id: `move-${cand.id}-${sq.id}`, kind: "move", volunteerId: cand.id, toSquad: sq.id,

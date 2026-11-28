@@ -15,10 +15,10 @@
   --line-2: #d4d0c3;
   --amber: #e39b2d;
   --amber-wash: #fcf1df;
-  --brick: #c9533a;
+  --brick: #b4472f;
   --brick-wash: #f9e6e1;
   --mint-wash: #e4f2e8;
-  --mint: #2f7d4f;
+  --mint: #2a7448;
 
   --display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --body: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
@@ -327,8 +327,9 @@ legend { font-weight: 600; font-size: .92rem; margin-bottom: 8px; padding: 0; }
 .table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .table-wrap { border: 1px solid var(--line); border-radius: var(--r-md); overflow: auto; max-height: 70vh; }
 
-.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--night); color: #fff; padding: 12px 18px; border-radius: var(--r-md); z-index: 50; box-shadow: var(--shadow); animation: up .2s var(--ease) both; max-width: calc(100% - 32px); }
+.toast { position: fixed; bottom: 20px; left: 0; right: 0; margin: 0 auto; width: fit-content; background: var(--night); color: #fff; padding: 12px 18px; border-radius: var(--r-md); z-index: 50; box-shadow: var(--shadow); animation: up .2s var(--ease) both; max-width: calc(100% - 32px); }
 .toast.err { background: #7a2a19; }
+body:has(.demobar) .toast { bottom: auto; top: 16px; animation-name: fadein; }
 
 .tour { background: var(--night); color: #dfe8e2; border-radius: var(--r-md); padding: 16px 18px; }
 .tour h3 { color: #fff; }

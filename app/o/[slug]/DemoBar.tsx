@@ -51,7 +51,7 @@ export default function DemoBar({ slug, s }: { slug: string; s: AdminState }) {
           <span className="demobar-phone">
             <select value={pick} onChange={(e) => setPick(e.target.value)} aria-label="See a volunteer's phone">
               <option value="">See a volunteer&rsquo;s phone…</option>
-              {s.volunteers.filter((v) => !v.is_walkin).map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
+              {[...s.volunteers].filter((v) => !v.is_walkin).sort((a, b) => a.name.localeCompare(b.name)).map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
             </select>
             <button className="btn btn-ghost btn-sm" disabled={!pick} onClick={viewAs}>Open</button>
           </span>

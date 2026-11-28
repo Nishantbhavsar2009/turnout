@@ -100,6 +100,18 @@ test("recovery: small squad gets a solo from the biggest same-area squad, friend
   assert.equal(mv!.toSquad, "s1");
 });
 
+test("recovery: prefers moving someone who has confirmed over someone who hasn't replied", () => {
+  const small = [vol({ squad_id: "s1", area: "B", experience: "been_before" }), vol({ squad_id: "s1", area: "B" })];
+  const big = [vol({ squad_id: "s2", area: "A", experience: "led_before", status: "registered", name: "Aaron" }),
+    vol({ squad_id: "s2", area: "A", name: "Zed" }), vol({ squad_id: "s2", area: "A" }), vol({ squad_id: "s2", area: "A" }),
+    vol({ squad_id: "s2", area: "A", experience: "been_before" })];
+  const s = state({ squads: [squad("s1"), squad("s2")], volunteers: [...small, ...big], roles: [...roles("s1", small[0].id), ...roles("s2", big[4].id)] });
+  const mv = recoverySuggestions(s).find((x) => x.kind === "move");
+  assert.ok(mv);
+  assert.notEqual(mv!.volunteerId, big[0].id);
+  assert.equal(s.volunteers.find((v) => v.id === mv!.volunteerId)!.status, "confirmed");
+});
+
 test("recovery: no suggestions for a healthy drive", () => {
   const ms = [vol({ squad_id: "s1", experience: "been_before" }), vol({ squad_id: "s1" }), vol({ squad_id: "s1" })];
   assert.equal(recoverySuggestions(state({ squads: [squad("s1")], volunteers: ms, roles: roles("s1", ms[0].id) })).length, 0);
