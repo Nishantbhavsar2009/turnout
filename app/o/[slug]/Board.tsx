@@ -19,7 +19,7 @@ export default function Board({ slug, s, ov, readiness, suggestions, rules, publ
   const helpIds = new Set(s.help.filter((h) => h.status === "open").map((h) => h.volunteer_id));
 
   const extra = [
-    ov.waiting ? `${ov.waiting} haven't replied` : "",
+    ov.waiting ? `${ov.waiting} ${ov.waiting === 1 ? "hasn't" : "haven't"} replied yet` : "",
     ov.openHelp ? `${ov.openHelp} asked for help` : "",
     ov.cancelled ? `${ov.cancelled} stepped out` : "",
     ov.checkedIn ? `${ov.checkedIn} checked in` : "",
@@ -84,7 +84,7 @@ export default function Board({ slug, s, ov, readiness, suggestions, rules, publ
                         <li key={m.id} className={`m-${mark}`}>
                           <span className="mark" aria-label={mark === "here" ? "checked in" : mark === "out" ? "stepped out" : mark === "yes" ? "coming" : "no reply yet"} />
                           <span className="who">{m.name}</span>
-                          {role && <span className="role">{ROLE_LABELS[role.role_key].replace("Squad ", "")}</span>}
+                          {role && <span className="r-role">{ROLE_LABELS[role.role_key].replace("Squad ", "")}</span>}
                           {helpIds.has(m.id) && <span className="flag">needs help</span>}
                         </li>
                       );

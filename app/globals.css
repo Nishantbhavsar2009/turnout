@@ -305,6 +305,8 @@ legend { font-weight: 600; font-size: .92rem; margin-bottom: 8px; padding: 0; }
 .sq-member .avatar[data-ok="1"]::after { border-color: #fff; width: 10px; height: 10px; }
 .sq-member .grow { flex: 1; min-width: 0; }
 .sq-member small { color: var(--muted); display: block; font-size: .78rem; }
+.sq-roles { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0 2px; }
+.sq-roles .pill { white-space: normal; }
 .sq-member.cancelled { opacity: .45; text-decoration: line-through; }
 .sq-foot { margin-top: auto; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--paper); border-radius: 0 0 var(--r-md) var(--r-md); }
 .conflict { font-size: .82rem; color: #6e4708; background: var(--amber-wash); padding: 6px 10px; border-left: 3px solid var(--amber); border-radius: 0; margin: 8px 16px 0; }

@@ -163,7 +163,7 @@ function SquadCard({ slug, s, q, r, act, pending }: {
             <Avatar name={m.name} area={m.area} areas={s.drive.areas} ok={m.status === "confirmed"} />
             <div className="grow">
               <strong>{m.name}</strong>
-              {roleOf(m.id).map((ro) => <span key={ro.id} className={`pill ${ro.state === "accepted" ? "pill-lime" : ""}`} style={{ marginLeft: 6 }}>{ROLE_LABELS[ro.role_key]}{ro.state === "suggested" ? " (asked)" : ""}</span>)}
+              {roleOf(m.id).length > 0 && <div className="sq-roles">{roleOf(m.id).map((ro) => <span key={ro.id} className={`pill ${ro.state === "accepted" ? "pill-lime" : ""}`}>{ROLE_LABELS[ro.role_key]}{ro.state === "suggested" ? " (asked)" : ""}</span>)}</div>}
               <small>{m.area}, {m.status === "cancelled" ? "stepped out" : checked.has(m.id) ? "checked in" : m.status === "confirmed" ? "confirmed" : "no reply yet"}
                 {s.help.some((h) => h.volunteer_id === m.id && h.status === "open") ? ", needs help" : ""}</small>
               {m.reasons.length > 0 && <details><summary className="tiny muted" style={{ cursor: "pointer" }}>Why here</summary><ul className="reason-list">{m.reasons.map((x) => <li key={x}>{x}</li>)}</ul></details>}

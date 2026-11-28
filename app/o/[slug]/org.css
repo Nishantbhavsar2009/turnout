@@ -54,7 +54,7 @@
 .roster ol { list-style: none; margin: 0; padding: 0; }
 .roster li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .95rem; }
 .roster li .who { flex: 1; min-width: 0; }
-.roster li .role { font-size: .75rem; color: var(--muted); }
+.roster li .r-role { font-size: .75rem; color: var(--muted); }
 .roster li .flag { font-size: .72rem; font-weight: 700; color: #8a5a10; }
 .roster li.m-out .who { text-decoration: line-through; text-decoration-color: var(--brick); color: var(--muted); }
 .roster footer { margin-top: auto; padding-top: 10px; font-size: .8rem; color: var(--muted); }
