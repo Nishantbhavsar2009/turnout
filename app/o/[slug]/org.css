@@ -22,6 +22,8 @@
   .org-tabs { gap: 18px; overflow-x: auto; }
 }
 
+.board-page { display: grid; gap: 30px; }
+
 /* headline sentence instead of KPI boxes */
 .headline h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-stretch: 115%; }
 .headline p { font-size: 1.1rem; color: var(--ink-2); margin-top: 8px; }
