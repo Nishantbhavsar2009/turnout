@@ -52,6 +52,19 @@ export default function VolunteerView({ token, s, qr, base, joined }: { token: s
   }
   const showCal = !checkedIn && me.status !== "cancelled" && new Date(drive.starts_at).getTime() > Date.now();
 
+  const startMs = new Date(drive.starts_at).getTime();
+  const dayOf = me.status !== "cancelled" && !checkedIn && Date.now() > startMs - 4 * 3600e3 && Date.now() < startMs + 6 * 3600e3;
+  const passSection = me.status !== "cancelled" && !checkedIn ? (
+    <section className="stack" style={{ ["--gap" as string]: "10px" }}>
+      <h3>{dayOf ? "Show this when you arrive" : "Your check-in pass"}</h3>
+      <div className="qr">
+        <div dangerouslySetInnerHTML={{ __html: qr }} />
+        <code>{me.checkin_code}</code>
+        <span className="tiny muted">Show this at the meeting point. The organizer scans it.</span>
+      </div>
+    </section>
+  ) : null;
+
   const myAccepted = s.roles?.filter((r) => r.is_me && r.state === "accepted").length ?? 0;
 
   return (
@@ -70,6 +83,8 @@ export default function VolunteerView({ token, s, qr, base, joined }: { token: s
       )}
 
       {me.squad_note && <div className="notice">{me.squad_note}</div>}
+
+      {dayOf && passSection}
 
       <section className="status-card" aria-live="polite">
         <div className="spread">
@@ -191,16 +206,7 @@ export default function VolunteerView({ token, s, qr, base, joined }: { token: s
         </section>
       )}
 
-      {me.status !== "cancelled" && !checkedIn && (
-        <section className="stack" style={{ ["--gap" as string]: "10px" }}>
-          <h3>Your check-in pass</h3>
-          <div className="qr">
-            <div dangerouslySetInnerHTML={{ __html: qr }} />
-            <code>{me.checkin_code}</code>
-            <span className="tiny muted">Show this at the meeting point. The organizer scans it.</span>
-          </div>
-        </section>
-      )}
+      {!dayOf && passSection}
 
       {!checkedIn && (
         <section className="panel stack" style={{ ["--gap" as string]: "10px" }}>

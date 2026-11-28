@@ -42,6 +42,14 @@ export default function Board({ slug, s, ov, readiness, suggestions, rules, publ
       <section className="headline">
         <h1>{ov.registered === 0 ? "No one has signed up yet." : `${ov.confirmed} of ${ov.registered} are coming.`}</h1>
         {extra.length > 0 && <p>{extra.join(", ")}.</p>}
+        {s.squads.length > 0 && ov.waiting > 0 && new Date(s.drive.starts_at).getTime() > Date.now() && (
+          <p className="small">
+            <a className="linkish" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(
+              `Squads are ready for ${s.drive.title}. If you signed up, open ${publicUrl} on the phone you used and tap "I'm coming" or "Can't make it", so your squad knows. Thank you!`,
+            )}`}>Nudge the group on WhatsApp</a>
+            <span className="muted"> One friendly message to everyone, nobody named.</span>
+          </p>
+        )}
       </section>
 
       {s.squads.length === 0 ? (
