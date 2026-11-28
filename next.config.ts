@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: { "/**/opengraph-image*": ["./assets/**"] },
   async headers() {
     return [{
       source: "/(.*)",

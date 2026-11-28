@@ -19,7 +19,9 @@ async function load(slug: string, group?: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const d = await load((await params).slug);
-  return d ? { title: d.title, description: `${d.org_name}: ${d.mission}` } : { title: "Drive not found" };
+  if (!d) return { title: "Drive not found" };
+  const description = `${d.org_name}. ${d.mission || "Join a small squad from your area."}`;
+  return { title: d.title, description, openGraph: { title: d.title, description }, robots: d.is_demo ? { index: false } : undefined };
 }
 
 export default async function EventPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ with?: string }> }) {
@@ -52,6 +54,7 @@ export default async function EventPage({ params, searchParams }: { params: Prom
               {d.location && <div className="meta-row"><span className="ico"><MapPin size={18} /></span><div><strong>{d.location}</strong><span className="muted small">Your squad gets a meeting point near home</span></div></div>}
               <div className="meta-row"><span className="ico"><Users size={18} /></span><div><strong>{d.signed_up} signed up</strong><span className="muted small">Squads of about {d.squad_size}</span></div></div>
             </div>
+            {!existing && !closed && <a href="#join" className="btn btn-primary btn-block join-jump">Join in under a minute</a>}
           </aside>
           <main className="stack" style={{ ["--gap" as string]: "20px" }}>
             {d.mission && (
@@ -67,7 +70,7 @@ export default async function EventPage({ params, searchParams }: { params: Prom
             ) : closed ? (
               <div className="panel"><h3>Sign-ups have closed</h3><p className="muted">This drive has already happened.</p></div>
             ) : (
-              <div className="signup-card">
+              <div className="signup-card" id="join">
                 <header>
                   <h3>{d.group_host ? `Join ${d.group_host}'s squad` : "Join this drive"}</h3>
                   <p className="small muted">{d.group_host ? `You'll be placed in the same squad as ${d.group_host}.` : "You'll be placed in a small squad with people from near you."}</p>

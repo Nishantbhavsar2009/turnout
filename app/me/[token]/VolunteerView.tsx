@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Check, HandHelping, X, MapPin, Clock, Car, Share2, Copy } from "lucide-react";
+import { Check, HandHelping, X, MapPin, Clock, Car, Share2, Copy, CalendarPlus } from "lucide-react";
+import { buildIcs, googleCalendarUrl, type CalEvent } from "@/lib/calendar";
 import { askHelp, checkItem, roleAction, sendFeedback, setStatus, type ActionResult } from "../../actions";
 import { ROLE_HINTS, ROLE_LABELS, HELP_LABELS, type VolState } from "@/lib/types";
 import { Avatar, formatWhen } from "@/components/ui";
@@ -32,6 +33,24 @@ export default function VolunteerView({ token, s, qr, base, joined }: { token: s
     : me.status === "confirmed" ? "You're confirmed. Your squad can see you're coming."
     : me.status === "cancelled" ? "You've stepped out of this one. If plans change, you can rejoin below."
     : "Let your squad know if you're coming.";
+
+  const calEvent: CalEvent = {
+    uid: `${drive.slug}-${me.id}`,
+    title: s.squad ? `${drive.title} (${s.squad.name})` : drive.title,
+    start: drive.starts_at,
+    end: drive.ends_at,
+    location: [s.squad?.meeting_point ? `Meet near ${s.squad.meeting_point}` : "", drive.location ?? ""].filter(Boolean).join(", "),
+    description: `Your squad page: ${base}/me/${token}`,
+  };
+  function downloadIcs() {
+    const blob = new Blob([buildIcs(calEvent)], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${drive.slug}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const showCal = !checkedIn && me.status !== "cancelled" && new Date(drive.starts_at).getTime() > Date.now();
 
   const myAccepted = s.roles?.filter((r) => r.is_me && r.state === "accepted").length ?? 0;
 
@@ -65,6 +84,14 @@ export default function VolunteerView({ token, s, qr, base, joined }: { token: s
             {me.status === "cancelled"
               ? <button className="btn btn-ghost" disabled={pending} onClick={() => run(setStatus(token, "registered"), "Welcome back.")}>Rejoin</button>
               : <button className="btn btn-ghost" disabled={pending} onClick={() => setSheet("cancel")}><X size={16} /> Can&rsquo;t make it</button>}
+          </div>
+        )}
+        {showCal && (
+          <div className="cal-row">
+            <CalendarPlus size={16} aria-hidden />
+            <span className="small">Get a reminder the day before:</span>
+            <button type="button" className="link-btn" onClick={downloadIcs}>Add to calendar</button>
+            <a className="link-btn" href={googleCalendarUrl({ ...calEvent, description: `Squad page: ${base}/d/${drive.slug}` })} target="_blank" rel="noopener noreferrer">Google Calendar</a>
           </div>
         )}
       </section>
