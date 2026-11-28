@@ -93,6 +93,6 @@ Statistic: PheedLoop Event Data Lab Report #05 (2026).
 
 ## AI use (disclosure)
 
-Built with AI coding assistants (Claude, with Codex for review and testing). AI helped with research, the design spec,
+Built with an AI coding assistant (Claude, by Anthropic). AI helped with research, the design spec,
 code, tests and copy. I chose the problem from my own volunteering experience, made the product decisions, reviewed the
 code and can explain every part of it. The product itself uses no AI.
