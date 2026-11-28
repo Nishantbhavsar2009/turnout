@@ -200,6 +200,7 @@ legend { font-weight: 600; font-size: .92rem; margin-bottom: 8px; padding: 0; }
 .event-cover .cover-date { position: absolute; top: 18px; left: 24px; right: 24px; display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid rgb(255 255 255 / 18%); padding-bottom: 10px; }
 .event-cover .cover-date .num { font-family: var(--display); font-weight: 800; font-stretch: 125%; font-size: 5.5rem; line-height: .85; color: var(--lime); letter-spacing: -0.04em; }
 .event-cover .cover-date .mon { font-family: var(--display); font-weight: 700; font-stretch: 115%; font-size: 1.3rem; color: #dbe7df; }
+@media (max-width: 720px) { .event-cover { aspect-ratio: auto; min-height: 220px; } }
 .event-meta { display: grid; gap: 14px; margin-top: 18px; }
 .meta-row { display: flex; gap: 12px; align-items: flex-start; }
 .meta-row .ico { width: 40px; height: 40px; flex: none; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; color: var(--forest); }
